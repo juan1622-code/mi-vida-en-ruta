@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#242C29">
+<title>Mi vida, en ruta | Juan David Rojas Herrera</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--ink:#242C29;--paper:#F5F0E8;--study:#247D70;--work:#8056A0;--family:#B94F43;--life:#C9951C;--head:'Space Grotesk',sans-serif;--body:'DM Sans',sans-serif}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:#242C29;font-family:var(--body);color:var(--ink)}button,a{font:inherit}a{color:inherit;text-decoration:none}button{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid var(--ink);outline-offset:6px}.dark a:focus-visible,.dark button:focus-visible{outline-color:var(--paper)}
+#viewport{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}#stage{position:absolute;width:1600px;height:900px;transform-origin:center center;background:var(--paper);overflow:hidden;isolation:isolate}
+.slide{position:absolute;inset:0;display:none;background:var(--paper);padding:76px 88px 75px;overflow:hidden}.slide.active{display:block;animation:enter .28s ease-out both}.slide.dark{background:var(--ink);color:var(--paper)}@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--head);font-weight:700;letter-spacing:-.045em}svg{display:block}.eyebrow{font-size:23px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.caption{font-size:25px;font-weight:500;line-height:1.5}.muted{opacity:.78}.page-no{position:absolute;right:88px;bottom:37px;font-size:22px;font-weight:600;letter-spacing:.1em}.footer-rule{position:absolute;left:88px;right:88px;bottom:72px;height:1px;background:currentColor;opacity:.22}.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;border:2px solid var(--ink);border-radius:100px;background:var(--ink);color:var(--paper);font-size:25px;font-weight:700;min-height:64px;padding:0 28px;transition:transform .15s,box-shadow .15s}.btn:hover{transform:translateY(-3px);box-shadow:0 7px 0 #242c2925}.btn svg{width:25px;height:25px}.btn.light{background:var(--paper);color:var(--ink);border-color:var(--paper)}.back{position:absolute;left:88px;bottom:86px;width:310px;height:68px;z-index:5}.pill{border-radius:100px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;font-size:25px;padding:14px 27px;display:inline-flex;align-items:center;gap:10px;justify-content:center}.pill:hover{background:var(--ink);color:var(--paper)}.pill svg{width:25px;height:25px}.icon{width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+/* Cover */
+.cover-art{position:absolute;right:-10px;top:0;width:720px;height:900px;pointer-events:none}.cover-copy{position:relative;width:890px;z-index:1}.cover h1{font-size:124px;line-height:.99;margin:116px 0 24px}.cover .subtitle{font-size:45px;font-weight:500;letter-spacing:-.03em}.cover .btn{margin-top:53px}.identity{position:absolute;left:88px;bottom:110px;line-height:1.5}.identity strong{display:block;font-size:30px}.identity span{font-size:23px}.cover .page-no{color:var(--paper)}
+/* Map */
+.map{padding-top:49px}.map h2{font-size:67px;line-height:1.04;margin:12px 0 9px}.map .caption{font-size:25px}.map-svg{position:absolute;left:65px;top:207px;width:1470px;height:530px;overflow:visible;font-family:var(--body)}.map-svg .year{font-family:var(--head);font-size:37px;font-weight:700;fill:var(--ink);text-anchor:middle}.map-svg .route-name{font-size:23px;font-weight:700;fill:var(--ink)}.map-svg .station-name{font-size:25px;font-weight:700;fill:var(--ink);text-anchor:middle}.map-svg .route{fill:none;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}.map-svg .target{fill:transparent;stroke:transparent;stroke-width:2;rx:13}.map-svg a{cursor:pointer;outline:none}.map-svg a:hover .target,.map-svg a:focus-visible .target{fill:#242c2909;stroke:var(--ink);stroke-dasharray:5 5}.map-svg a:hover .station-ring,.map-svg a:focus-visible .station-ring{stroke-width:8}.map-svg .station-ring{fill:var(--paper);stroke-width:6;transition:stroke-width .15s}.map-actions{position:absolute;bottom:92px;left:88px;right:88px;display:grid;grid-template-columns:1.25fr 1fr 1fr 1.05fr;gap:15px}.map-actions .pill{height:66px;white-space:nowrap}.map-actions .finish{background:var(--ink);color:var(--paper)}.map-actions .finish:hover{background:#3c4540}
+/* Station */
+.station .topline{position:absolute;top:0;left:0;width:100%;height:14px;background:var(--accent)}
+.station .eyebrow{display:flex;align-items:center;gap:17px;position:relative;z-index:2}
+.station .eyebrow .icon{width:38px;height:38px;color:var(--ink)}
+.station .station-content{position:absolute;left:88px;top:176px;width:690px;z-index:2}
+.station.station-alt .station-content{left:auto;right:88px}
+.station .year{font-family:var(--head);font-size:91px;line-height:1;color:var(--accent);font-weight:700;letter-spacing:-.06em}
+.station h2{font-size:63px;line-height:1.06;margin:28px 0 26px;max-width:680px}
+.station .goal{font-size:31px;line-height:1.35;max-width:640px;font-weight:500}
+.station .station-art{position:absolute;right:34px;top:122px;width:690px;height:590px;pointer-events:none;z-index:1}
+.station.station-alt .station-art{right:auto;left:18px}
+.station .mini-route{position:absolute;left:88px;bottom:112px;width:390px;min-height:82px;z-index:2}
+.station.station-alt .mini-route{left:auto;right:88px}
+.station .station-art svg{width:100%;height:100%;overflow:visible}
+.station .object-scene :is(path,rect,circle,ellipse){vector-effect:non-scaling-stroke;stroke-width:5}
+.station .scene-rail,.station .scene-rail2{fill:none;stroke:var(--accent);stroke-width:12;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.station .scene-rail2{opacity:.55;stroke-width:9}
+.station .scene-stop{fill:var(--paper);stroke:var(--accent);stroke-width:5}
+.station .scene-ground{fill:none;stroke:var(--ink);stroke-opacity:.14;stroke-width:3}
+.station .scene-sun{fill:var(--accent);opacity:.18}
+.station .scene-glow{fill:var(--accent);opacity:.08}
+.station .scene-person,.station .scene-bob{transform-box:fill-box;transform-origin:center bottom;animation:personSway 4.4s ease-in-out infinite}
+.station .scene-bob{animation-duration:5.2s}
+.station .scene-person-2{animation-duration:5.8s}
+.station .scene-step{transform-box:fill-box;transform-origin:center bottom;animation:stepBob 4s ease-in-out infinite}
+.station .metro-train{transform-box:fill-box;transform-origin:center;animation:trainRide 8.8s linear infinite}
+.station .sun-rise{transform-box:fill-box;transform-origin:center;animation:sunRise 4s ease-out both}
+.station.active .station-art{animation:artInRight .42s ease-out both}
+.station.station-alt.active .station-art{animation:artInLeft .42s ease-out both}
+@keyframes artInRight{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:translateX(0)}}
+@keyframes artInLeft{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:translateX(0)}}
+@keyframes trainRide{0%{transform:translateX(22px)}100%{transform:translateX(470px)}}
+@keyframes personSway{0%,100%{transform:rotate(0deg) translateY(0)}50%{transform:rotate(-1.2deg) translateY(-3px)}}
+@keyframes stepBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes sunRise{0%{transform:translateY(18px)}100%{transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){.station .scene-person,.station .scene-bob,.station .scene-step,.station .metro-train,.station .sun-rise,.station.active .station-art,.station.station-alt.active .station-art{animation:none!important}}
+/* Reflection / full text */
+.reading .copy{position:absolute;left:88px;top:185px;width:825px}.reading h2{font-size:78px;line-height:1.07;margin-bottom:28px}.reading .reading-art{position:absolute;right:90px;top:150px;width:550px;height:510px}.reading .read-button{position:absolute;left:88px;bottom:197px}.reader{position:absolute;inset:85px 88px 180px;z-index:10;background:var(--paper);border:3px solid var(--ink);border-radius:26px;padding:35px 45px;box-shadow:0 0 0 200px #242c294a;display:flex;flex-direction:column;gap:24px}.reader[hidden]{display:none}.reader-header{display:flex;justify-content:space-between;align-items:center;gap:20px;flex:none}.reader h3{font-size:37px}.reader .text-content{flex:1;overflow:auto;overscroll-behavior:contain;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:28px;padding:8px 20px 15px 0;outline-offset:-2px}.reader .text-content:focus-visible{outline:2px solid var(--ink)}.reader .text-content p{margin-bottom:20px}.reader .pill{font-size:22px;flex:none}.reading .back{z-index:12}
+/* Closing */
+.closing{display:none;place-items:center;text-align:center;padding:80px}.closing.active{display:grid}.closing h2{font-size:116px;line-height:1.03;letter-spacing:-.06em;max-width:1400px}.closing h2 span{display:block}.closing .page-no{display:none}
+/* keyboard hint, available without affecting the closing composition */
+#help{position:absolute;bottom:34px;left:88px;font-size:19px;opacity:.65;pointer-events:none;z-index:20;color:var(--ink)}#stage.on-dark #help{color:var(--paper)}#stage.on-closing #help{display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Navigation improvements: common controls, accessible targets and help. */
+h1:focus,h2:focus,h3:focus{outline:none!important}
+button:focus-visible,a:focus-visible{outline:4px solid var(--ink);outline-offset:5px}
+.on-dark #global-nav a:focus-visible,.on-dark #global-nav button:focus-visible,.on-dark #map-return:focus-visible{outline-color:var(--paper)}
+[hidden]{display:none!important}
+.btn,.pill{min-height:64px;font-size:25px;touch-action:manipulation}
+.cover h1{margin-top:76px}.cover .btn{margin-top:0}.cover-actions{display:flex;gap:16px;margin-top:33px;align-items:center}.cover-actions .btn{font-size:25px;min-height:72px;padding:0 25px;white-space:nowrap}.cover .guided{background:var(--ink);color:var(--paper);border:5px solid var(--paper);box-shadow:inset 0 0 0 1px var(--paper)}.cover .explore{background:transparent;color:var(--paper);border:2px solid var(--paper)}.cover .guided:hover,.cover .explore:hover{background:var(--paper);color:var(--ink)}.cover-hint{font-size:22px;line-height:1.35;margin-top:20px;max-width:870px}.identity{bottom:112px}
+.page-no{display:none!important}
+.global-back{position:absolute;top:45px;right:88px;width:310px;height:64px;z-index:6;font-size:25px;background:var(--paper);color:var(--ink)}.global-back:hover{background:var(--ink);color:var(--paper)}.on-dark .global-back{background:var(--ink);color:var(--paper);border-color:var(--paper)}.on-dark .global-back:hover{background:var(--paper);color:var(--ink)}.global-back[aria-current=page]{opacity:.8}
+#global-nav{position:absolute;left:88px;right:88px;bottom:24px;height:66px;display:grid;grid-template-columns:310px 1fr 310px 66px;gap:20px;align-items:center;z-index:15}#global-nav .btn{height:66px;min-height:66px;width:100%;font-size:25px}#global-nav .nav-prev{grid-column:1;background:var(--paper);color:var(--ink)}#global-nav .nav-status{grid-column:2;grid-row:1;text-align:center;display:flex;align-items:center;justify-content:center;gap:18px;font-size:21px;font-weight:600;white-space:nowrap}#global-nav .nav-next{grid-column:3;grid-row:1}#global-nav .help-button{grid-column:4;grid-row:1;padding:0;font-size:30px;background:transparent;color:var(--ink)}.on-dark #global-nav{color:var(--paper)}.on-dark #global-nav .nav-next{background:var(--paper);color:var(--ink);border-color:var(--paper)}.on-dark #global-nav .nav-prev,.on-dark #global-nav .help-button{background:transparent;color:var(--paper);border-color:var(--paper)}
+.map-svg{top:192px;height:505px}.map-actions-label{position:absolute;left:88px;bottom:181px;font-size:24px;font-weight:700}.map-actions{bottom:104px;grid-template-columns:1.45fr 1fr 1fr .7fr;gap:14px}.map-actions .pill{font-size:25px;height:66px;padding:0 14px}.map-svg .target{pointer-events:all}.map-svg a:hover .target,.map-svg a:focus-visible .target{fill:#242c2909;stroke:var(--ink);stroke-dasharray:5 5}.map-svg a:focus-visible{outline:none}.station-halo{fill:none;stroke-width:3;opacity:0;transition:opacity .18s,r .18s;pointer-events:none}.map-svg a:hover .station-halo,.map-svg a:focus-visible .station-halo{opacity:.8;r:29}.station-tooltip{opacity:0;pointer-events:none;transition:opacity .15s}.map-svg a:hover .station-tooltip,.map-svg a:focus-visible .station-tooltip{opacity:1}
+.station .mini-route{bottom:108px;height:118px;width:420px}.mini-label{font-size:23px;text-align:center;font-weight:600;margin-bottom:8px}.year-links{display:flex;position:relative;justify-content:space-between;isolation:isolate}.year-links::before{content:'';position:absolute;top:21px;left:15%;right:15%;height:6px;background:var(--accent);z-index:-1;border-radius:4px}.year-link{min-width:120px;min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:25px;font-weight:600;color:var(--ink);border-radius:12px;touch-action:manipulation}.year-link:hover{background:#242c290b}.year-dot{width:26px;height:26px;border:4px solid var(--route);border-radius:50%;background:var(--paper)}.year-link.current .year-dot{background:var(--route)}.year-link.current{font-weight:700}.year-link:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+#help-dialog{position:absolute;width:760px;max-width:92%;margin:auto;padding:38px 42px;border:3px solid var(--ink);border-radius:26px;background:var(--paper);color:var(--ink);box-shadow:0 12px 50px #0004;z-index:30}#help-dialog::backdrop{background:#242c2975}.help-header{display:flex;justify-content:space-between;align-items:center;gap:25px;margin-bottom:24px}.help-header h2{font-size:43px}.help-header .pill{font-size:25px}#help-dialog p{font-size:26px;line-height:1.65;margin-top:18px}
+
+
+</style>
+</head>
+<body>
+<!-- SVG symbols are drawn here; no image files are needed. -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<defs>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C8 3 4 4 2 5v15c4-2 7-2 10 0 3-2 6-2 10 0V5c-2-1-6-2-10 1Zm0 0v14M5 8l4 1m6 0 4-1"/></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="13" rx="1.7"/><path d="M4 16 1.5 20h21L20 16M9 7l-2 2 2 2m6-4 2 2-2 2m-2-5-2 6"/></symbol>
+<symbol id="i-house" viewBox="0 0 24 24"><path d="M2 11 12 2l10 9M5 10v11h14V10m-10 11v-7h6v7"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.5 7.5-3 6-6 3 3-6 6-3Z"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="m1 9 11-6 11 6-11 6-11-6Zm5 3v5c3 3 9 3 12 0v-5m5-3v8"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2 14.5 9.5 22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></symbol>
+<symbol id="i-growth" viewBox="0 0 24 24"><path d="M3 21h18M4 17l6-6 4 3 7-10m-6 0h6v6"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><circle cx="4" cy="9" r="2.4"/><circle cx="20" cy="9" r="2.4"/><path d="M6 21v-3a6 6 0 0 1 12 0v3M1 21v-4a4 4 0 0 1 4-4m18 8v-4a4 4 0 0 0-4-4"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21 3.5 12.5C-2 7 5 1 10 6l2 2 2-2c5-5 12 1 6.5 6.5L12 21Z"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="7.5" r="5"/><path d="m11 11 10 10m-6-6 3-3m0 6 3-3"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><path d="M2 18h20M5 18a7 7 0 0 1 14 0M12 3v4M3 7l3 3m15-3-3 3M2 21h20"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="4" cy="19" r="2"/><circle cx="20" cy="5" r="2"/><path d="M6 19h10a4 4 0 0 0 0-8H8a3 3 0 0 1 0-6h10"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m14 5 7 7-7 7M3 12h18"/></symbol>
+</defs></svg>
+<main id="viewport" aria-label="Presentación interactiva">
+<div id="stage">
+<section class="slide cover dark" id="portada" aria-labelledby="cover-title">
+<svg class="cover-art" viewBox="0 0 720 900" aria-hidden="true">
+<g fill="none" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+<path d="M75 -20V160Q75 208 123 208H430Q480 208 480 258V925" stroke="#247D70"/>
+<path d="M160 -20V245Q160 293 208 293H515Q565 293 565 343V925" stroke="#8056A0"/>
+<path d="M245 -20V330Q245 378 293 378H600Q650 378 650 428V925" stroke="#B94F43"/>
+<path d="M330 -20V415Q330 463 378 463H685Q735 463 735 513V925" stroke="#C9951C"/>
+</g><g fill="#F5F0E8" stroke-width="8"><circle cx="480" cy="525" r="23" stroke="#247D70"/><circle cx="565" cy="615" r="23" stroke="#8056A0"/><circle cx="650" cy="705" r="23" stroke="#B94F43"/><circle cx="735" cy="795" r="23" stroke="#C9951C"/></g>
+</svg>
+<div class="cover-copy"><p class="eyebrow">UNIAJC &nbsp;/&nbsp; Proyecto de vida</p><h1 id="cover-title">Mi vida,<br>en ruta</h1><p class="subtitle">Mi mapa de sueños</p><div class="cover-actions"><a class="btn guided" href="#mapa" data-mode="guiado">Iniciar recorrido guiado</a><a class="btn explore" href="#mapa" data-mode="libre">Explorar el mapa libremente</a></div><p class="cover-hint">Puedes navegar con los botones de la pantalla o con las flechas del teclado</p></div>
+<div class="identity"><strong>Juan David Rojas Herrera</strong><span>Ingeniería de Sistemas · Jornada nocturna</span></div><span class="page-no">01 / 18</span>
+</section>
+<section class="slide map" id="mapa" aria-labelledby="map-title">
+<p class="eyebrow">Mi vida, en ruta</p><h2 id="map-title">Mi mapa de sueños</h2><p class="caption">Toca cualquier estación del mapa para ver esa meta</p>
+<svg class="map-svg" id="metro" viewBox="0 0 1470 530" aria-label="Mapa de metro con doce estaciones y cuatro rutas" role="group"></svg>
+<div class="map-actions-label">También revisa:</div><nav class="map-actions" aria-label="Otras secciones"><a class="pill" href="#compromisos">Compromisos conmigo mismo</a><a class="pill" href="#vision">Visión personal</a><a class="pill" href="#reflexivo">Texto reflexivo</a><a class="pill" href="#cierre">Cierre</a></nav>
+<span class="page-no">02 / 18</span>
+</section>
+<div id="station-pages"></div>
+<div id="reading-pages"></div>
+<section class="slide dark closing" id="cierre" aria-labelledby="closing-title"><h2 id="closing-title"><span>Al triunfar yo,</span><span>triunfan los míos</span></h2></section>
+<a id="map-return" class="btn global-back" href="#mapa" aria-label="Volver al mapa">← Volver al mapa</a>
+<nav id="global-nav" aria-label="Navegación de diapositivas"><a id="previous" class="btn nav-prev" href="#portada">← Anterior</a><div class="nav-status"><span id="progress" aria-hidden="true"></span><span id="mode-label" aria-live="polite"></span></div><a id="next" class="btn nav-next" href="#mapa">Siguiente →</a><button id="help-button" class="btn help-button" type="button" aria-label="Ayuda de navegación" aria-haspopup="dialog">?</button></nav>
+<dialog id="help-dialog" aria-labelledby="help-title"><div class="help-header"><h2 id="help-title">Cómo navegar</h2><button type="button" class="pill" id="help-close">Cerrar</button></div><p>Usa Anterior y Siguiente para recorrer las diapositivas en orden. Toca cualquier estación del mapa para abrir su meta. Volver al mapa te permite elegir otra sección.</p><p><strong>← / →</strong> &nbsp; Retroceder o avanzar<br><strong>M o Esc</strong> &nbsp; Volver al mapa<br><strong>F</strong> &nbsp; Pantalla completa</p></dialog>
+<div class="sr-only" id="announcer" aria-live="polite"></div>
+</div>
+</main>
+<script>
+'use strict';
+/* Edita solo los datos de este bloque para modificar el contenido de las estaciones. */
+const routes=[
+ {id:'estudio',name:'Estudio',color:'#247D70',icon:'book',stops:[
+  {year:2027,name:'Aprender',phrase:'Seguir evolucionando con lo que ya tengo',goal:'Avanzar en mi carrera de Ingeniería de Sistemas y seguir adquiriendo conocimientos.',icon:'book'},
+  {year:2030,name:'Mi carrera',phrase:'Intentar sin desistir',goal:'Estar en un mejor nivel académico y trabajar por culminar mi carrera.',icon:'cap'},
+  {year:2035,name:'Especializarme',phrase:'La vida es un aprendizaje continuo',goal:'Profundizar en áreas de tecnología que pueda aplicar en mi trabajo y seguir fortaleciendo mi formación profesional.',icon:'spark'}]},
+ {id:'trabajo',name:'Trabajo en TI',color:'#8056A0',icon:'laptop',stops:[
+  {year:2027,name:'Iniciativa',phrase:'No aferrarme y aprender a adaptarme a los cambios',goal:'Tomar más la iniciativa y aplicar nuevos conocimientos en mi trabajo en TI.',icon:'laptop'},
+  {year:2030,name:'Crecer en TI',phrase:'Seguir evolucionando con lo que ya tengo',goal:'Estar en un mejor nivel laboral en TI y asumir retos de mayor responsabilidad.',icon:'growth'},
+  {year:2035,name:'Mi huella',phrase:'Brindar soluciones en vez de problemas',goal:'Que me recuerden como un colega íntegro, dedicado y empático.',icon:'people'}]},
+ {id:'familia',name:'Familia',color:'#B94F43',icon:'house',stops:[
+  {year:2027,name:'Tiempo juntos',phrase:'Intentar sin desistir',goal:'Compartir más tiempo con mis padres sin esperar a cumplir todas mis metas.',icon:'people'},
+  {year:2030,name:'Bienestar',phrase:'Tener esa tranquilidad que no solo el dinero da',goal:'Aportar a la estabilidad económica de mi familia y disponer de más tiempo para compartir con mis padres.',icon:'house'},
+  {year:2035,name:'Retribuir',phrase:'Tener esa tranquilidad que no solo el dinero da',goal:'Retribuirles a mis padres su esfuerzo y dedicación y ayudar a los que quiero.',icon:'heart'}]},
+ {id:'vida-personal',name:'Vida personal',color:'#C9951C',icon:'compass',stops:[
+  {year:2027,name:'Adaptarme',phrase:'No aferrarme y aprender a adaptarme a los cambios',goal:'Mejorar mi carácter, ser un poco más dócil y tomar la iniciativa.',icon:'compass'},
+  {year:2030,name:'Patrimonio',phrase:'Seguir evolucionando con lo que ya tengo',goal:'Iniciar un proyecto de vivienda y planear la adquisición de patrimonio.',icon:'key'},
+  {year:2035,name:'Vivir en paz',phrase:'Tener esa tranquilidad que no solo el dinero da',goal:'Alcanzar estabilidad económica y emocional y vivir en paz conmigo mismo y los demás.',icon:'sun'}]}
+];
+/* Textos completos de la actividad. Conserva los párrafos y saltos de línea. */
+const fullTexts={
+ compromisos:`Llegar a donde estoy hoy me ha costado bastante. Desde principios del 2021 venía intentando ingresar a la universidad, y haberlo logrado me permite reconocer que la disciplina y la resiliencia han sido dos de mis mayores fortalezas.
+
+Actualmente trabajo en TI en Cali y estudio Ingeniería de Sistemas de noche. Para seguir potenciando mi disciplina, me comprometo a organizar mi semana y dedicar tiempo a estudiar sin dejar acumular las actividades académicas. Quiero seguir siendo resiliente, intentar sin desistir, especialmente cuando tenga dificultades en alguna materia o deba solucionar un problema en mi trabajo del cual no tenga mucho conocimiento.
+
+También siento que debo mejorar mi carácter y ser un poco más dócil. Quiero aprender a escuchar cuando alguien tenga una opinión diferente a la mía y reconocer cuando estoy equivocado.
+
+Como estudiante y sujeto político, entiendo que mis acciones también afectan a los demás. Por eso quiero participar más en clase y respetar las diferentes opiniones de mis compañeros.
+
+Otro compromiso conmigo mismo es no ser tan estático ni esperar que me pase algo para moverme. Quiero tomar la iniciativa, buscar nuevos conocimientos por mi cuenta, no aferrarme y aprender a adaptarme a los cambios. Al finalizar cada semestre quiero revisar qué he mejorado y en qué aspectos todavía me falta trabajar.
+
+Uno de mis mayores temores es la ausencia de mis padres y no poder retribuirles todo el esfuerzo y la dedicación que han depositado en mí. Por eso quiero compartir más tiempo con ellos, no esperar a cumplir todas mis metas para hacerlo.
+
+Mi motivación es superarme, porque al triunfar yo, triunfan los míos. También quiero dedicarle más tiempo a mi relación con Dios, que es el motor de estos proyectos.`,
+ vision:`Dentro de unos años me gustaría ser rico, y cuando me refiero a rico no hablo de tener muchos millones en mi cuenta, sino de tener esa tranquilidad que no solo el dinero da.
+
+Para el 2027 quiero seguir adquiriendo nuevos conocimientos y evolucionando con lo que ya tengo. Trabajo en TI en Cali y estudio Ingeniería de Sistemas de noche. Me propongo organizar mejor mi tiempo, avanzar en la carrera y aplicar lo aprendido en mi trabajo.
+
+Para el 2030 quiero estar en un mejor nivel académico y laboral, avanzar hacia la culminación de mi carrera y asumir mayores responsabilidades en TI. Quiero organizar mis finanzas y ahorrar para iniciar un proyecto de vivienda.
+
+En el 2035 quiero seguir formándome en tecnología, tener estabilidad económica y emocional, disfrutar de mi familia y tener algo de libertad financiera para ayudar a los que quiero. Poder vivir en paz con los demás y conmigo mismo. Lo más importante es mejorar mi relación con Dios, que es el motor de estos proyectos.
+
+Profesionalmente, más que el ingeniero que brindaba soporte cuando lo requerían, quiero que me recuerden como un colega o a lo mejor como un amigo, dedicado, íntegro en sus acciones y empático. Una persona que brindaba soluciones en vez de problemas.
+
+En lo social, quiero compartir mis vivencias y ayudar a quienes tengan dificultades con la tecnología, que puedan aprender de mí como yo de ellos.`,
+ reflexivo:`Desde el 2021 venía intentando ingresar a la universidad. Ahora que tengo la oportunidad de estudiar Ingeniería de Sistemas en la UNIAJC, entiendo que no solamente estoy aquí para obtener un título profesional.
+
+Trabajo durante el día en el área de TI en Cali y estudio de noche. Hay días en los que el cansancio se siente bastante, pero trato de aprovechar el tiempo que estoy en clase porque sé lo que me ha costado llegar hasta aquí.
+
+Una de las contribuciones que puedo hacer a la universidad es compartir el conocimiento que he adquirido en mi trabajo. En TI nos enfrentamos a problemas que requieren investigar y buscar soluciones. Cuando en clase se habla de temas relacionados con mi experiencia laboral, puedo compartir mis conocimientos y mostrar cómo se aplican en situaciones reales. También puedo aprender de las experiencias de mis compañeros.
+
+Considero que participar en clase no significa solamente responder las preguntas del docente. También es escuchar, compartir mi punto de vista cuando tengo algo que aportar y preguntar cuando no entiendo un tema. Me parece importante respetar las opiniones de los demás, incluso cuando no esté de acuerdo con ellas.
+
+Otra forma de contribuir es haciendo un uso responsable de los recursos tecnológicos y académicos que nos brinda la universidad. Aprovecharlos para adquirir conocimientos y compartir lo aprendido también ayuda a fortalecer la formación de quienes estudiamos allí.
+
+Reconozco que todavía me falta tomar más la iniciativa. A lo mejor podría involucrarme en algún proyecto universitario que permita ayudar a la comunidad, aunque organizar mi tiempo entre el trabajo y el estudio sigue siendo un reto para mí.
+
+Desde mi carrera me gustaría ayudar a personas que tienen dificultades con la tecnología. Algo que para mí puede ser sencillo, como utilizar una herramienta digital o solucionar un problema con un computador, para otra persona puede representar una dificultad. Compartir esos conocimientos sería una forma de llevar lo aprendido en la universidad más allá del salón de clase.
+
+Quiero que puedan aprender de mí como yo de ellos. Entiendo que la vida es un aprendizaje continuo y que nadie es mejor que nadie.
+
+Todavía no sé exactamente en qué proyecto podría participar, pero me gustaría encontrar esa oportunidad durante mi formación en la UNIAJC y aportar desde lo que sé y lo que estoy aprendiendo.`
+};
+const readingData=[
+ {id:'compromisos',label:'Compromisos conmigo mismo',phrase:'Intentar sin desistir',color:'#247D70',icon:'growth'},
+ {id:'vision',label:'Visión personal',phrase:'Tener esa tranquilidad que no solo el dinero da',color:'#C9951C',icon:'sun'},
+ {id:'reflexivo',label:'Texto reflexivo',phrase:'Que puedan aprender de mí como yo de ellos',color:'#8056A0',icon:'people'}
+];
+const NS='http://www.w3.org/2000/svg';
+const stage=document.getElementById('stage');
+const metro=document.getElementById('metro');
+const stationContainer=document.getElementById('station-pages');
+const readingContainer=document.getElementById('reading-pages');
+const idFor=(route,stop)=>`${route.id}-${stop.year}`;
+const icon=(id,extra='')=>`<svg class="icon ${extra}" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-${id}"/></svg>`;
+const back=''; // El botón de regreso es común a las 18 diapositivas.
+const pageNo=n=>`<span class="page-no">${String(n).padStart(2,'0')} / 18</span>`;
+const svgEl=(tag,attrs={},text)=>{const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e};
+function add(parent,tag,attrs,text){const e=svgEl(tag,attrs,text);parent.append(e);return e}
+// Draw all four routes and all 12 interactive targets. Labels and rings share one link.
+function drawMap(){
+ const xs=[590,915,1240],ys=[103,218,333,448];
+ for(let i=0;i<3;i++){add(metro,'path',{d:`M${xs[i]} 49V497`,stroke:'#242C29','stroke-opacity':'.15','stroke-width':2,'stroke-dasharray':'5 10'});add(metro,'text',{x:xs[i],y:37,class:'year'},String([2027,2030,2035][i]));}
+ const paths=['M82 275H112Q145 275 145 242V135Q145 103 177 103H1425','M82 275H128Q158 275 180 249L207 218H1425','M82 275H128Q158 275 180 302L207 333H1425','M82 275H112Q145 275 145 308V416Q145 448 177 448H1425'];
+ routes.forEach((route,r)=>{
+  add(metro,'path',{d:paths[r],stroke:route.color,class:'route'});
+  const g=add(metro,'g',{transform:`translate(220 ${ys[r]-48})`,stroke:'#242C29',fill:'none','stroke-width':1.75,'stroke-linecap':'round','stroke-linejoin':'round'});
+  add(g,'use',{href:`#i-${route.icon}`,width:31,height:31});
+  add(metro,'text',{x:263,y:ys[r]-23,class:'route-name'},route.name);
+  route.stops.forEach((stop,i)=>{
+   const x=xs[i],y=ys[r];
+   const a=add(metro,'a',{href:`#${idFor(route,stop)}`,tabindex:0,'aria-label':`${route.name}, ${stop.year}: ${stop.name}`,'data-station':idFor(route,stop)});
+   add(a,'rect',{x:x-148,y:y-36,width:296,height:100,rx:13,class:'target'});
+   add(a,'circle',{cx:x,cy:y,r:31,stroke:route.color,class:'station-halo'});
+   add(a,'circle',{cx:x,cy:y,r:19,stroke:route.color,class:'station-ring'});
+   add(a,'text',{x,y:y+50,class:'station-name'},stop.name);
+   const tip=add(a,'g',{class:'station-tooltip','aria-hidden':'true'});
+   add(tip,'rect',{x:x+38,y:y-19,width:107,height:38,rx:19,fill:'#242C29'});
+   add(tip,'text',{x:x+91.5,y:y+7,fill:'#F5F0E8','font-size':18,'font-weight':700,'text-anchor':'middle'},'Ver meta');
+  });
+ });
+ add(metro,'circle',{cx:82,cy:275,r:36,fill:'#F5F0E8',stroke:'#242C29','stroke-width':7});
+ add(metro,'circle',{cx:82,cy:275,r:14,fill:'#242C29'});
+ add(metro,'text',{x:12,y:344,fill:'#242C29','font-family':'Space Grotesk, sans-serif','font-size':42,'font-weight':700},'CALI');
+ add(metro,'text',{x:12,y:379,fill:'#242C29','font-size':19,'font-weight':600},'Mi presente');
+}
+function panelArt(accent,which){return `<svg viewBox="0 0 560 520" aria-hidden="true"><circle cx="280" cy="260" r="224" fill="${accent}" opacity=".09"/><circle cx="280" cy="260" r="186" fill="none" stroke="${accent}" stroke-width="2" stroke-dasharray="5 12" opacity=".48"/><path d="M33 327H101Q130 327 130 298V100Q130 69 161 69H445" fill="none" stroke="${accent}" stroke-width="12" stroke-linecap="round"/><path d="M112 454H430Q460 454 460 424V242Q460 215 488 215H527" fill="none" stroke="${accent}" stroke-width="12" stroke-linecap="round" opacity=".66"/><g fill="#F5F0E8" stroke="${accent}" stroke-width="5"><circle cx="130" cy="175" r="12"/><circle cx="351" cy="69" r="12"/><circle cx="460" cy="355" r="12"/><circle cx="221" cy="454" r="12"/></g><rect x="122" y="102" width="316" height="316" rx="74" fill="#F5F0E8" stroke="${accent}" stroke-width="3"/><svg x="171" y="151" width="218" height="218" viewBox="0 0 24 24" class="mainicon" fill="none" stroke="#242C29" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-${which}"/></svg></svg>`}
+function bgScene(accent){return `<g><circle class="scene-glow" cx="350" cy="258" r="172"/><path class="scene-rail" d="M-22 142H70Q108 142 108 180V312Q108 346 142 346H674"/><path class="scene-rail2" d="M8 455H215Q246 455 246 422V218Q246 188 276 188H703"/><g transform="translate(120 330)"><g class="metro-train"><rect x="0" y="0" width="70" height="28" rx="14" fill="${accent}"/><rect x="11" y="7" width="17" height="10" rx="4" fill="#F5F0E8" opacity=".95"/><rect x="32" y="7" width="17" height="10" rx="4" fill="#F5F0E8" opacity=".95"/><rect x="53" y="7" width="7" height="10" rx="3" fill="#F5F0E8" opacity=".95"/><circle cx="18" cy="29" r="6" fill="#242C29"/><circle cx="54" cy="29" r="6" fill="#242C29"/></g></g><g><circle class="scene-stop" cx="108" cy="142" r="12"/><circle class="scene-stop" cx="246" cy="455" r="12"/><circle class="scene-stop" cx="246" cy="188" r="12"/><circle class="scene-stop" cx="520" cy="346" r="12"/></g></g>`}
+function sceneShell(accent,inner){return `<svg viewBox="0 0 690 590" aria-hidden="true" style="--accent:${accent}">${bgScene(accent)}<g transform="translate(345 280) scale(1.34) translate(-345 -280)">${inner}</g></svg>`}
+/* Twelve original, object-only flat SVG illustrations. The metro backdrop is unchanged. */
+const objInk='#242C29',objPaper='#F5F0E8',objGreen='#247D70',objViolet='#8056A0',objClay='#B94F43',objGold='#C9951C';
+function objGroup(x,y,inner){return `<g transform="translate(${x} ${y})">${inner}</g>`}
+function objLaptop(x,y,w,h,c){return objGroup(x,y,`<rect width="${w}" height="${h}" rx="9" fill="${objInk}"/><rect x="9" y="9" width="${w-18}" height="${h-18}" rx="4" fill="${objPaper}"/><path d="M${w*.42} ${h*.32}l-15 15 15 15 M${w*.58} ${h*.32}l15 15 -15 15" fill="none" stroke="${c}"/><path d="M0 ${h}H${w}l16 15H-16Z" fill="${c}"/><path d="M${w*.4} ${h+6}h${w*.2}" fill="none" stroke="${objInk}"/>`)}
+function objCup(x,y,c){return objGroup(x,y,`<path d="M33 8h10a11 11 0 0 1 0 22H33" fill="none"/><path d="M0 0h36v25q0 13-13 13H13Q0 38 0 25Z" fill="${c}"/><path d="M-5 43h46" fill="none"/>`)}
+function objHouse(x,y,w,h,c){return objGroup(x,y,`<path d="M15 ${h*.41}H${w-15}V${h}H15Z" fill="${objPaper}"/><path d="M0 ${h*.43}L${w/2} 0 ${w} ${h*.43}Z" fill="${c}"/><rect x="${w*.42}" y="${h*.58}" width="${w*.22}" height="${h*.42}" rx="5" fill="${c}"/><rect x="${w*.19}" y="${h*.57}" width="${w*.17}" height="${h*.21}" rx="4" fill="${objPaper}"/><path d="M${w*.275} ${h*.57}v${h*.21}" fill="none"/><circle cx="${w*.58}" cy="${h*.8}" r="2.5" fill="${objInk}" stroke="none"/>`)}
+function objKey(x,y,c,angle=0,scale=1){return `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})"><path fill="${c}" fill-rule="evenodd" d="M0-25A25 25 0 1 0 0 25A25 25 0 0 0 23 10H85V0H73V-10H23A25 25 0 0 0 0-25ZM0-11A11 11 0 1 1 0 11A11 11 0 1 1 0-11Z"/></g>`}
+function objScreen(x,y,w,h,c){return objGroup(x,y,`<rect width="${w}" height="${h}" rx="10" fill="${objInk}"/><rect x="9" y="9" width="${w-18}" height="${h-18}" rx="5" fill="${objPaper}"/><rect x="20" y="23" width="${w*.32}" height="${h*.42}" rx="5" fill="${c}" stroke="none"/><path d="M${w*.51} 30h${w*.29}m-${w*.29} 17h${w*.22}m-${w*.22} 17h${w*.29}" fill="none" stroke="${c}"/><path d="M${w/2} ${h}v21m-27 0h54" fill="none"/>`)}
+function objChair(x,y,rotation=0,c=objClay){return `<g transform="translate(${x} ${y}) rotate(${rotation})"><rect x="-30" y="-22" width="60" height="57" rx="12" fill="${c}"/><rect x="-34" y="-29" width="68" height="15" rx="7" fill="${objPaper}"/></g>`}
+function stationScene(route,stop){
+ const a=route.color, key=`${route.id}-${stop.year}`;
+ const scene={
+ 'estudio-2027':()=>`<path d="M28 257H366" fill="none" stroke-opacity=".28"/>${objLaptop(36,99,205,132,a)}<g><rect x="252" y="215" width="113" height="36" rx="6" fill="${a}"/><rect x="264" y="221" width="101" height="24" rx="3" fill="${objPaper}"/><rect x="246" y="177" width="109" height="34" rx="6" fill="${objGold}"/><rect x="258" y="183" width="97" height="22" rx="3" fill="${objPaper}"/><rect x="265" y="139" width="98" height="34" rx="6" fill="${objViolet}"/><rect x="277" y="145" width="86" height="22" rx="3" fill="${objPaper}"/></g>`,
+ 'estudio-2030':()=>`<g class="scene-bob"><path d="M105 121v42q92 49 184 0v-42" fill="${a}"/><path d="M55 112L197 49 339 112 197 176Z" fill="${objInk}"/><path d="M290 134v58" stroke="${objGold}" fill="none"/><rect x="283" y="188" width="14" height="25" rx="7" fill="${objGold}" stroke="none"/><g transform="translate(80 206) rotate(-6 120 26)"><rect width="240" height="54" rx="27" fill="${objPaper}"/><ellipse cx="225" cy="27" rx="15" ry="25" fill="${objPaper}"/><rect x="108" y="-2" width="30" height="58" rx="4" fill="${objGold}"/><path d="M108 53l-10 35 24-12 18 14-2-37" fill="${objGold}"/></g></g>`,
+ 'estudio-2035':()=>`<path d="M96 233L72 282M270 233l24 49M183 233v49" fill="none"/><rect x="49" y="75" width="268" height="160" rx="13" fill="${objPaper}"/><path d="M76 102v105h212" fill="none" stroke-opacity=".45"/><path d="M97 184l46-34 42 10 69-66m-32 3h35v35" fill="none" stroke="${a}"/><g class="scene-bob"><path d="M325 42l10 21 23 3-17 16 4 23-20-11-20 11 4-23-17-16 23-3Z" fill="${objGold}"/></g>`,
+ 'trabajo-2027':()=>`${objLaptop(86,157,228,108,a)}<g class="scene-bob"><path d="M171 114c0-13-25-20-25-49a54 54 0 0 1 108 0c0 29-25 36-25 49Z" fill="${objGold}"/><rect x="176" y="114" width="48" height="20" rx="5" fill="${objInk}"/><path d="M187 141h26M200 4V-8M130 29l-14-8M270 29l14-8M132 94l-14 8M268 94l14 8" fill="none" stroke="${objGold}"/><path d="M186 66l14 14 14-14m-14 14v32" fill="none"/></g>`,
+ 'trabajo-2030':()=>`<path d="M32 277V222H142V167H252V112H365V277Z" fill="${a}"/><path d="M32 222h110v-55h110v-55h113" fill="none"/><path d="M58 190L199 62m-45 4 45-4-3 45" stroke="${objGold}" fill="none"/>${objLaptop(264,44,88,53,a)}`,
+ 'trabajo-2035':()=>`<path d="M207 209v29h103v-44" fill="none" stroke="${a}" stroke-dasharray="9 9"/><circle cx="256" cy="238" r="9" fill="${objGold}"/>${objScreen(26,79,228,134,a)}${objScreen(276,143,112,81,a)}`,
+ 'familia-2027':()=>`<g>${objChair(145,56,0,a)}${objChair(255,56,0,a)}${objChair(145,260,180,a)}${objChair(255,260,180,a)}<rect x="60" y="88" width="280" height="140" rx="50" fill="${objPaper}"/><rect x="79" y="105" width="242" height="106" rx="37" fill="${a}" fill-opacity=".18" stroke="none"/>${objCup(103,119,objGreen)}${objCup(241,119,objGold)}${objCup(170,164,objClay)}</g>`,
+ 'familia-2030':()=>`<path d="M35 274H367" fill="none" stroke-opacity=".35"/><path d="M288 263V119m0 37 35-39" stroke="${objInk}" fill="none"/><path d="M225 135c-37-14-31-66 7-72 10-37 65-49 83-14 45-8 73 35 53 67-9 24-41 34-72 20-26 17-50 11-71-1Z" fill="${objGreen}"/><path d="M287 145v-50m0 27 24-16" fill="none"/><g><rect x="46" y="154" width="207" height="27" rx="7" fill="${a}"/><rect x="46" y="188" width="207" height="27" rx="7" fill="${a}"/><rect x="32" y="220" width="234" height="18" rx="6" fill="${objPaper}"/><path d="M64 238v36m169-36v36M67 154v66m166-66v66" fill="none"/></g><g class="scene-bob"><path d="M341 163q33-13 22 22-25 5-22-22ZM315 206q-25-17-31 8 16 16 31-8Z" fill="${objGold}"/></g>`,
+ 'familia-2035':()=>`${objHouse(126,53,220,204,a)}<g transform="translate(49 229)"><g class="scene-bob">${objKey(0,0,objGold,-18,1.55)}</g></g>`,
+ 'vida-personal-2027':()=>`<path d="M200 61v219m-54 0h108" fill="none"/><g class="scene-bob"><path d="M80 70h205v-23l65 52-65 52v-23H80Z" fill="${a}"/><path d="M320 165H115v-23L50 194l65 52v-23h205Z" fill="${objGreen}"/><path d="M118 99h155M277 194H133" stroke="${objPaper}" fill="none" stroke-dasharray="9 12"/></g>`,
+ 'vida-personal-2030':()=>`${objHouse(83,35,235,245,a)}<g transform="translate(237 201)"><g class="scene-bob"><circle r="15" fill="${objPaper}"/><path d="M0 15v23" fill="none"/>${objKey(-10,44,objGold,68,.58)}${objKey(10,44,objViolet,103,.52)}</g></g>`,
+ 'vida-personal-2035':()=>`<g class="sun-rise"><circle cx="200" cy="114" r="65" fill="${a}" stroke="none"/><path d="M200 33V16M116 114H99M284 114h17M140 54l-13-13M260 54l13-13" stroke="${a}" fill="none"/></g><path d="M24 175l72-59 67 51 82-35 130 43v51H24Z" fill="${objGreen}" stroke="none"/><path d="M24 175h351v56H24Z" fill="${objPaper}" stroke="none"/><path d="M24 175h351m-320 21h120m97 0h71m-215 18h78" stroke="${objGreen}" fill="none"/><g transform="translate(170 202) scale(1.85)"><path d="M33 8h10a11 11 0 0 1 0 22H33" fill="${objPaper}"/><path d="M0 0h36v25q0 13-13 13H13Q0 38 0 25Z" fill="${objPaper}"/><ellipse cx="18" cy="4" rx="14" ry="3" fill="${objGold}" stroke="none"/><path d="M-10 43h56" fill="none"/><path d="M12-10q-5-7 0-14m12 14q-5-7 0-14" stroke="${objGreen}" fill="none"/></g>`
+ };
+ return sceneShell(a,`<g class="object-scene" transform="translate(145 125)" fill="none" stroke="${objInk}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${scene[key]()}</g>`);
+}
+function miniRoute(route,index){return `<p class="mini-label">Otras metas de esta línea</p><nav class="year-links" aria-label="Otras metas de ${route.name}">${route.stops.map((s,i)=>`<a class="year-link${i===index?' current':''}" style="--route:${route.color}" href="#${idFor(route,s)}" ${i===index?'aria-current="page"':''} aria-label="${route.name}, ${s.year}: ${s.name}"><span class="year-dot" aria-hidden="true"></span><span>${s.year}</span></a>`).join('')}</nav>`}
+let n=3;const orderedIds=['portada','mapa'];
+for(const year of [2027,2030,2035]){for(const route of routes){const i=route.stops.findIndex(stop=>stop.year===year);if(i<0)continue;const stop=route.stops[i];
+ const section=document.createElement('section');const id=idFor(route,stop);section.id=id;const altClass=(orderedIds.length-2)%2===1?' station-alt':'';section.className='slide station'+altClass;section.style.setProperty('--accent',route.color);section.setAttribute('aria-labelledby',`${id}-title`);
+ section.innerHTML=`<div class="topline"></div><p class="eyebrow">${icon(route.icon)} ${route.name} / ${stop.name}</p><div class="station-content"><p class="year">${stop.year}</p><h2 id="${id}-title"></h2><p class="goal"></p></div><div class="station-art">${stationScene(route,stop)}</div>${back}<div class="mini-route">${miniRoute(route,i)}</div>${pageNo(n++)}`;
+ section.querySelector('h2').textContent=stop.phrase;section.querySelector('.goal').textContent=stop.goal;stationContainer.append(section);orderedIds.push(id);
+}}
+for(const item of readingData){
+ const section=document.createElement('section');section.id=item.id;section.className='slide reading';section.setAttribute('aria-labelledby',`${item.id}-title`);
+ section.innerHTML=`<p class="eyebrow">${item.label}</p><div class="copy"><h2 id="${item.id}-title"></h2><p class="caption"></p></div><div class="reading-art">${panelArt(item.color,item.icon)}</div><button class="pill read-button" type="button" aria-expanded="false" aria-controls="${item.id}-reader">Leer texto completo</button>${back}<div class="reader" id="${item.id}-reader" hidden role="region" aria-label="${item.label}: texto completo"><div class="reader-header"><h3>${item.label}</h3><button class="pill close-reader" type="button">Cerrar texto</button></div><div class="text-content" tabindex="0"></div></div>${pageNo(n++)}`;
+ section.querySelector('h2').textContent=item.phrase;section.querySelector('.text-content').textContent=fullTexts[item.id];
+ const reader=section.querySelector('.reader'),open=section.querySelector('.read-button'),close=section.querySelector('.close-reader');
+ open.addEventListener('click',()=>{reader.hidden=false;open.setAttribute('aria-expanded','true');close.focus()});
+ close.addEventListener('click',()=>{reader.hidden=true;open.setAttribute('aria-expanded','false');open.focus()});
+ readingContainer.append(section);orderedIds.push(item.id);
+}
+orderedIds.push('cierre');drawMap();
+// Navigation: hash is the only source of truth. Browser back/forward and reload work.
+let activeId=null;
+let mode='';
+try{mode=sessionStorage.getItem('mapa-mode')||''}catch{}
+const previous=document.getElementById('previous'),next=document.getElementById('next'),mapReturn=document.getElementById('map-return'),progress=document.getElementById('progress'),modeLabel=document.getElementById('mode-label');
+const helpButton=document.getElementById('help-button'),helpDialog=document.getElementById('help-dialog');
+function setMode(value){mode=value;try{sessionStorage.setItem('mapa-mode',mode)}catch{};updateNav(activeId||'portada')}
+function updateNav(id){const i=orderedIds.indexOf(id);previous.hidden=i===0;previous.href='#'+orderedIds[Math.max(0,i-1)];next.href='#'+(i===orderedIds.length-1?'portada':orderedIds[i+1]);next.textContent=i===orderedIds.length-1?'Volver al inicio':'Siguiente →';progress.textContent=`${String(i+1).padStart(2,'0')} / 18`;modeLabel.textContent=id==='portada'?'':mode==='guiado'?'Recorrido guiado':mode==='libre'?'Exploración libre':'';mapReturn.setAttribute('aria-current',id==='mapa'?'page':'false');}
+helpButton.addEventListener('click',()=>{if(!helpDialog.open)helpDialog.showModal()});
+document.getElementById('help-close').addEventListener('click',()=>helpDialog.close());
+helpDialog.addEventListener('close',()=>helpButton.focus());
+helpDialog.addEventListener('click',e=>{if(e.target===helpDialog)helpDialog.close()});
+function resize(){const scale=Math.min(window.innerWidth/1600,window.innerHeight/900);stage.style.transform=`scale(${scale})`;}
+window.addEventListener('resize',resize);document.addEventListener('fullscreenchange',resize);resize();
+function navigate(id){if(!orderedIds.includes(id))return;if(location.hash.slice(1)===id){render();return}location.hash=id;render();}
+function closeReaders(){document.querySelectorAll('.reader:not([hidden])').forEach(reader=>{reader.hidden=true;const btn=reader.closest('.reading').querySelector('.read-button');btn.setAttribute('aria-expanded','false')})}
+function render(){
+ const raw=location.hash.slice(1);const id=orderedIds.includes(raw)?raw:'portada';
+ if(raw!==id)history.replaceState(null,'','#'+id);
+ if(activeId===id)return;
+ closeReaders();
+ for(const slide of document.querySelectorAll('.slide')){const current=slide.id===id;slide.classList.toggle('active',current);slide.setAttribute('aria-hidden',String(!current));slide.inert=!current;}
+ const current=document.getElementById(id);stage.classList.toggle('on-dark',current.classList.contains('dark'));stage.classList.toggle('on-closing',id==='cierre');
+ const heading=current.querySelector('h1,h2');heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});
+ document.getElementById('announcer').textContent=`Diapositiva ${orderedIds.indexOf(id)+1} de 18: ${heading.textContent}`;
+ activeId=id;updateNav(id);
+}
+window.addEventListener('hashchange',render);render();
+// Explicit click handling also makes SVG links reliable across browser implementations.
+stage.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){const id=a.getAttribute('href').slice(1);if(orderedIds.includes(id)){e.preventDefault();if(a.dataset.mode)setMode(a.dataset.mode);navigate(id)}}});
+// SVG anchors work with mouse and Enter; allow Space as an additional activation key.
+metro.addEventListener('keydown',e=>{const link=e.target.closest('a[data-station]');if(link&&(e.key===' '||e.key==='Enter')){e.preventDefault();navigate(link.dataset.station)}});
+async function fullscreen(){try{if(document.fullscreenElement){await document.exitFullscreen()}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen()}else{document.getElementById('announcer').textContent='Pantalla completa no disponible en este navegador.'}}catch(err){console.warn('No se pudo cambiar a pantalla completa:',err);document.getElementById('announcer').textContent='No se pudo activar pantalla completa. Usa F11 en Chrome.'}}
+window.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||helpDialog.open)return;
+ const key=e.key.toLowerCase();if(['input','textarea','select'].includes(e.target.tagName.toLowerCase())||e.target.isContentEditable)return;
+ if(key==='m'||key==='escape'){e.preventDefault();navigate('mapa');return}
+ if(key==='f'){e.preventDefault();if(!e.repeat)fullscreen();return}
+ // While reading, vertical arrows and page keys are left to the scrollable panel.
+ if(key==='arrowright'||key==='arrowleft'){e.preventDefault();const i=orderedIds.indexOf(activeId)+(key==='arrowright'?1:-1);if(i>=0&&i<orderedIds.length)navigate(orderedIds[i]);}
+});
+</script>
+</body>
+</html>
